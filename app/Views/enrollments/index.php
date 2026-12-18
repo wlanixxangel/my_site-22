@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Записи на курсы — <?= e(APP_NAME) ?></title><link rel="stylesheet" href="assets/css/style.css"></head>
-<body><header><a class="brand" href="index.php">Students MVC</a><nav><a href="index.php">Курсы</a><a href="index.php?action=users">Пользователи</a></nav></header><main>
-<?php if ($user === null): ?><section class="panel"><p class="eyebrow">404</p><h1>Пользователь не найден</h1><a class="text-link" href="index.php?action=users">Вернуться к списку</a></section><?php else: ?><p class="eyebrow">ЗАПИСИ ПОЛЬЗОВАТЕЛЯ</p><h1><?= e($user->getName()) ?></h1><?php if ($enrollments === []): ?><section class="panel empty">У пользователя пока нет записей на курсы.</section><?php else: ?><section class="cards"><?php foreach ($enrollments as $enrollment): $course = $coursesById[$enrollment->getCourseId()] ?? null; ?><article class="card"><p class="eyebrow">ЗАПИСЬ #<?= e($enrollment->getId()) ?></p><h2><?= $course ? e($course->getTitle()) : 'Курс удалён' ?></h2><p>Статус: <?= e($enrollment->getStatus()) ?></p><p class="muted">Дата: <?= e($enrollment->getEnrolledAt() ?? 'не указана') ?></p></article><?php endforeach; ?></section><?php endif; ?><p class="page-actions"><a class="text-link" href="index.php">← Вернуться в каталог</a></p><?php endif; ?>
-</main></body></html>
+<head><meta charset="utf-8"><title>Записи на курсы</title></head>
+<body>
+<a href="index.php?action=users">Назад к списку студентов</a><hr>
+<?php if ($user === null): ?><h1>Пользователь не найден</h1><?php else: ?><h1>Записи на курсы: <?= e($user->getName()) ?></h1><?php if ($enrollments === []): ?><p>Записей пока нет.</p><?php else: ?><ul><?php foreach ($enrollments as $enrollment): $course = $coursesById[$enrollment->getCourseId()] ?? null; ?><li><?= $course ? e($course->getTitle()) : 'Курс удалён' ?> — <?= e($enrollment->getStatus()) ?>, <?= e($enrollment->getEnrolledAt() ?? 'дата не указана') ?></li><?php endforeach; ?></ul><?php endif; ?><?php endif; ?>
+</body></html>

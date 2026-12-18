@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Новый курс — <?= e(APP_NAME) ?></title><link rel="stylesheet" href="assets/css/style.css"></head>
-<body><header><a class="brand" href="index.php">Students MVC</a><nav><a href="index.php">Курсы</a><a href="index.php?action=users">Пользователи</a></nav></header><main><p class="eyebrow">КАТАЛОГ</p><h1>Добавить курс</h1>
-<?php foreach ($errors as $error): ?><p class="alert"><?= e($error) ?></p><?php endforeach; ?><form class="panel form" method="post" action="index.php?action=course-create"><label>Название<input name="title" maxlength="120" required value="<?= e($title) ?>"></label><label>Описание<textarea name="description"><?= e($description) ?></textarea></label><label>Стоимость, ₽<input name="price" type="number" min="0" step="0.01" required value="<?= e($price) ?>"></label><div class="actions"><button class="button" type="submit">Сохранить курс</button><a class="text-link" href="index.php">Отмена</a></div></form>
-</main></body></html>
+<head><meta charset="utf-8"><title>Добавить курс</title></head>
+<body>
+<a href="index.php?action=courses">Назад к курсам</a><hr><h1>Форма добавления курса</h1>
+<?php foreach ($errors as $error): ?><p><?= e($error) ?></p><?php endforeach; ?>
+<form method="post" action="index.php?action=course-create"><label>Название курса:</label><br><input name="title" maxlength="120" required value="<?= e($title) ?>"><br><br><label>Описание:</label><br><textarea name="description"><?= e($description) ?></textarea><br><br><label>Стоимость:</label><br><input name="price" type="number" min="0" step="0.01" required value="<?= e($price) ?>"><br><br><input type="submit" value="Сохранить курс"></form>
+</body></html>

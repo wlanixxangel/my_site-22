@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Запись на курс — <?= e(APP_NAME) ?></title><link rel="stylesheet" href="assets/css/style.css"></head>
-<body><header><a class="brand" href="index.php">Students MVC</a><nav><a href="index.php">Курсы</a><a href="index.php?action=users">Пользователи</a></nav></header><main><p class="eyebrow">ЗАПИСЬ НА КУРС</p><h1><?= e($course->getTitle()) ?></h1>
-<?php foreach ($errors as $error): ?><p class="alert"><?= e($error) ?></p><?php endforeach; ?><?php if ($users === []): ?><section class="panel empty">Сначала добавьте пользователя на странице <a href="index.php?action=users">пользователей</a>.</section><?php else: ?><form class="panel form" method="post" action="index.php?action=enroll&amp;course_id=<?= e($course->getId()) ?>"><label>Пользователь<select name="user_id" required><?php foreach ($users as $userOption): ?><option value="<?= e($userOption->getId()) ?>" <?= $selectedUserId === $userOption->getId() ? 'selected' : '' ?>><?= e($userOption->getName()) ?> — <?= e($userOption->getEmail()) ?></option><?php endforeach; ?></select></label><div class="actions"><button class="button" type="submit">Записать на курс</button><a class="text-link" href="index.php?action=course&amp;id=<?= e($course->getId()) ?>">Отмена</a></div></form><?php endif; ?>
-</main></body></html>
+<head><meta charset="utf-8"><title>Записать на курс</title></head>
+<body>
+<a href="index.php?action=course&id=<?= e($course->getId()) ?>">Назад к курсу</a><hr><h1>Записать пользователя на курс: <?= e($course->getTitle()) ?></h1>
+<?php foreach ($errors as $error): ?><p><?= e($error) ?></p><?php endforeach; ?>
+<?php if ($users === []): ?><p>Сначала добавьте пользователя.</p><a href="index.php?action=user-create">Добавить пользователя</a><?php else: ?><form method="post" action="index.php?action=enroll&amp;course_id=<?= e($course->getId()) ?>"><label>Пользователь:</label><br><select name="user_id" required><?php foreach ($users as $userOption): ?><option value="<?= e($userOption->getId()) ?>" <?= $selectedUserId === $userOption->getId() ? 'selected' : '' ?>><?= e($userOption->getName()) ?> — <?= e($userOption->getEmail()) ?></option><?php endforeach; ?></select><br><br><input type="submit" value="Записать на курс"></form><?php endif; ?>
+</body></html>

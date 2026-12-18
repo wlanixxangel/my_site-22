@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Курс — <?= e(APP_NAME) ?></title><link rel="stylesheet" href="assets/css/style.css"></head>
-<body><header><a class="brand" href="index.php">Students MVC</a><nav><a href="index.php">Курсы</a><a href="index.php?action=users">Пользователи</a></nav></header><main>
-<?php if ($course === null): ?><section class="panel"><p class="eyebrow">404</p><h1>Курс не найден</h1><a class="text-link" href="index.php">Вернуться в каталог</a></section><?php else: ?><p class="eyebrow">КУРС #<?= e($course->getId()) ?></p><h1><?= e($course->getTitle()) ?></h1><section class="panel details"><p><strong>Описание</strong><span><?= nl2br(e($course->getDescription() ?? 'Описание не добавлено.')) ?></span></p><p><strong>Стоимость</strong><span><?= e(number_format($course->getPrice(), 2, ',', ' ')) ?> ₽</span></p><?php if ($course->getCreatedAt() !== null): ?><p><strong>Создан</strong><span><?= e($course->getCreatedAt()) ?></span></p><?php endif; ?></section><div class="actions page-actions"><a class="button" href="index.php?action=enroll&course_id=<?= e($course->getId()) ?>">Записать пользователя</a><a class="text-link" href="index.php">← Все курсы</a></div><?php endif; ?>
-</main></body></html>
+<head><meta charset="utf-8"><title>Курс</title></head>
+<body>
+<a href="index.php?action=courses">Назад к курсам</a><hr>
+<?php if ($course === null): ?><h1>Курс не найден</h1><?php else: ?><h1><?= e($course->getTitle()) ?></h1><p><?= nl2br(e($course->getDescription() ?? 'Описание не добавлено.')) ?></p><p><b>Стоимость:</b> <?= e(number_format($course->getPrice(), 2, ',', ' ')) ?> руб.</p><?php if ($course->getCreatedAt() !== null): ?><p><b>Создан:</b> <?= e($course->getCreatedAt()) ?></p><?php endif; ?><p><a href="index.php?action=enroll&course_id=<?= e($course->getId()) ?>">Записать пользователя на курс</a></p><?php endif; ?>
+</body></html>

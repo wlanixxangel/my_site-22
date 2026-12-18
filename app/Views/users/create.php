@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ru">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Новый пользователь — <?= e(APP_NAME) ?></title><link rel="stylesheet" href="assets/css/style.css"></head>
-<body><header><a class="brand" href="index.php">Students MVC</a><nav><a href="index.php">Курсы</a><a href="index.php?action=users">Пользователи</a></nav></header><main><p class="eyebrow">ПОЛЬЗОВАТЕЛИ</p><h1>Добавить пользователя</h1>
-<?php foreach ($errors as $error): ?><p class="alert"><?= e($error) ?></p><?php endforeach; ?><form class="panel form" method="post" action="index.php?action=user-create"><label>Имя<input name="name" maxlength="50" required value="<?= e($name) ?>"></label><label>Email<input name="email" type="email" maxlength="50" required value="<?= e($email) ?>"></label><div class="actions"><button class="button" type="submit">Сохранить</button><a class="text-link" href="index.php?action=users">Отмена</a></div></form>
-</main></body></html>
+<head><meta charset="utf-8"><title>Добавить студента</title></head>
+<body>
+<a href="index.php">Назад к списку</a><hr><h1>Форма добавления нового студента</h1>
+<?php foreach ($errors as $error): ?><p><?= e($error) ?></p><?php endforeach; ?>
+<form action="index.php?action=user-create" method="post"><label>Имя студента:</label><br><input type="text" name="name" maxlength="50" required value="<?= e($name) ?>"><br><br><label>Email:</label><br><input type="email" name="email" maxlength="50" required value="<?= e($email) ?>"><br><br><input type="submit" value="Сохранить в БД"></form>
+</body></html>
